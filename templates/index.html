@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Dashboard</h2>
+  <p>Recent students:</p>
+  <ul>
+  {% for s in students %}
+    <li><a href="{{ url_for('main.student_detail', student_id=s.id) }}">{{ s.full_name }}</a></li>
+  {% endfor %}
+  </ul>
+{% endblock %}

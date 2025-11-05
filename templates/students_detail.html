@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>{{ student.full_name }}</h2>
+  <p>Email: {{ student.email }}</p>
+  <p>DOB: {{ student.dob }}</p>
+  <h3>Enrollments</h3>
+  <ul>
+  {% for enr in student.enrollments %}
+    <li>{{ enr.class_.name }} ({{ enr.class_.code }})</li>
+  {% else %}
+    <li>No enrollments</li>
+  {% endfor %}
+  </ul>
+{% endblock %}
